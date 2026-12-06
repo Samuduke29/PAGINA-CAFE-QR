@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Porvenir | Café 100% Colombiano - Origen Tolima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-crema: #EFE9DC;
+      --card-blanco: rgba(255, 255, 255, 0.96);
+      --cafe-oscuro: #231610;
+      --cafe-medio: #5C3A28;
+      --rojo-cosecha: #A62626;
+      --verde-cafetal: #2B5335;
+      --whatsapp: #1F8E4B;
+      --borde: #E2D8C7;
+      --texto-suave: #66584E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Fondo con patrón de granos de café dibujados a mano */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-crema);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%238A735E' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' opacity='0.34'%3E%3Cg transform='translate(28, 26) rotate(-24)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0.5 Q0 -2.5 10 -0.5'/%3E%3C/g%3E%3Cg transform='translate(92, 18) rotate(38) scale(0.75)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0 Q0 2.8 10 0'/%3E%3C/g%3E%3Cg transform='translate(165, 36) rotate(-52) scale(1.15)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 -0.4 Q0 2.4 10 0.4'/%3E%3C/g%3E%3Cg transform='translate(56, 84) rotate(65) scale(0.65)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0.2 Q0 -2.2 10 -0.2'/%3E%3C/g%3E%3Cg transform='translate(126, 78) rotate(-14) scale(0.95)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0 Q0 2.5 10 0'/%3E%3C/g%3E%3Cg transform='translate(192, 98) rotate(22) scale(0.7)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 -0.3 Q0 2.2 10 0.3'/%3E%3C/g%3E%3Cg transform='translate(24, 145) rotate(18) scale(1.05)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0.3 Q0 -2.4 10 -0.3'/%3E%3C/g%3E%3Cg transform='translate(88, 142) rotate(-42) scale(0.85)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0 Q0 2.4 10 0'/%3E%3C/g%3E%3Cg transform='translate(154, 152) rotate(50) scale(0.62)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0.2 Q0 -2.2 10 -0.2'/%3E%3C/g%3E%3Cg transform='translate(52, 198) rotate(-28) scale(0.8)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0 Q0 2.4 10 0'/%3E%3C/g%3E%3Cg transform='translate(124, 196) rotate(12) scale(1.1)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 -0.3 Q0 2.3 10 0.3'/%3E%3C/g%3E%3Cg transform='translate(188, 192) rotate(-65) scale(0.9)'%3E%3Cellipse cx='0' cy='0' rx='11' ry='7.5'/%3E%3Cpath d='M-10 0.3 Q0 -2.3 10 -0.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      color: var(--cafe-oscuro);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      background: rgba(247, 243, 236, 0.86);
+      backdrop-filter: blur(3px);
+      padding: 18px 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(226, 216, 199, 0.9);
+    }
+
+    .badge-origen {
+      display: inline-block;
+      background: #EAE2D3;
+      color: var(--cafe-medio);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--cafe-oscuro);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--rojo-cosecha);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .brand-desc {
+      font-size: 14px;
+      color: var(--texto-suave);
+      line-height: 1.5;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .nav-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1.5px solid var(--borde);
+      background: var(--card-blanco);
+      color: var(--cafe-oscuro);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(35, 22, 16, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(35, 22, 16, 0.09);
+    }
+
+    .nav-btn.active {
+      background: var(--cafe-oscuro);
+      color: #FFF;
+      border-color: var(--cafe-oscuro);
+    }
+
+    .nav-btn.wa {
+      border-color: #BFE5CE;
+      color: var(--whatsapp);
+    }
+
+    .nav-btn.ig {
+      border-color: #F2C6D4;
+      color: #B8255F;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(247, 243, 236, 0.9);
+      border: 1px solid rgba(226, 216, 199, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--verde-cafetal);
+      background: #E3EFE6;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .product-card {
+      background: var(--card-blanco);
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(35, 22, 16, 0.07);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      background: #F2ECE1;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--cafe-medio);
+      font-size: 13px;
+    }
+
+    .img-fallback.visible {
+      display: flex;
+    }
+
+    .btn-foto-local {
+      background: var(--cafe-oscuro);
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tag-peso {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      background: rgba(35, 22, 16, 0.88);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .tag-mayorista {
+      background: var(--rojo-cosecha);
+    }
+
+    .product-body {
+      padding: 18px 20px 20px;
+    }
+
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--verde-cafetal);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 13.5px;
+      color: var(--texto-suave);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .molienda-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cafe-oscuro);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .molienda-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .molienda-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--borde);
+      background: #F7F3EC;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cafe-oscuro);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .molienda-btn.selected {
+      background: #EFE7DA;
+      border-color: var(--cafe-oscuro);
+      font-weight: 700;
+    }
+
+    .btn-pedir {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #FFF;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-pedir:hover {
+      background: #18753D;
+    }
+
+    .sellos-box {
+      background: var(--card-blanco);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(35, 22, 16, 0.05);
+    }
+
+    .sello-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cafe-oscuro);
+    }
+
+    .sello-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--verde-cafetal);
+      flex-shrink: 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--texto-suave);
+      background: rgba(247, 243, 236, 0.9);
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(226, 216, 199, 0.85);
+    }
+
+    .footer strong {
+      color: var(--cafe-oscuro);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="header">
+      <div class="badge-origen">Desde nuestras raíces • Origen Tolima</div>
+      <h1 class="brand-title">El Porvenir</h1>
+      <div class="brand-sub">Caficultura, Calidad y Tradición</div>
+      <p class="brand-desc">Café 100% colombiano seleccionado con producción responsable y apoyo directo a familias rurales.</p>
+    </header>
+
+    <nav class="nav-pills">
+      <a href="#catalogo" class="nav-btn active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Catálogo
+      </a>
+      <a id="link-whatsapp-top" href="#" target="_blank" rel="noopener" class="nav-btn wa">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        WhatsApp
+      </a>
+      <a id="link-instagram" href="https://www.instagram.com/elporvenir626?gwpx=OXQwZzU4djRiZXc0" target="_blank" rel="noopener" class="nav-btn ig">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+    </nav>
+
+    <section id="catalogo">
+      <div class="section-title">
+        <h2>Nuestras Presentaciones</h2>
+        <span>Envíos disponibles</span>
+      </div>
+
+      <!-- PRODUCTO 1: 500 g -->
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <span class="tag-peso">500 g (1 Libra)</span>
+          <img id="img-p1" src="cafe-500g.jpg" alt="Café El Porvenir 500 gramos" onerror="mostrarFallback('p1')">
+          <div id="fallback-p1" class="img-fallback">
+            <span>No se encontró <strong>cafe-500g.jpg</strong> en la carpeta.</span>
+            <button type="button" class="btn-foto-local" onclick="document.getElementById('file-p1').click()">Seleccionar foto 500g</button>
+            <input type="file" id="file-p1" accept="image/*" style="display:none" onchange="cargarFotoLocal(event, 'p1')">
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-header">
+            <h3 class="product-name">Bolsa Individual 500 g</h3>
+            <div class="product-price">$19.500</div>
+          </div>
+          <p class="product-desc">Ideal para disfrutar en casa. Empaque metalizado de alta barrera que conserva todo el aroma y frescura de origen.</p>
+
+          <span class="molienda-label">Elige tu presentación:</span>
+          <div class="molienda-options" data-product="p1">
+            <button type="button" class="molienda-btn selected" onclick="selectOption('p1', 'Molido', this)">Café Molido</button>
+            <button type="button" class="molienda-btn" onclick="selectOption('p1', 'En Grano', this)">En Grano</button>
+          </div>
+
+          <button type="button" class="btn-pedir" onclick="pedirWhatsApp('Bolsa Individual 500 g', '$19.500', 'p1')">
+            Pedir por WhatsApp
+          </button>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 2: 10 lb -->
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <span class="tag-peso tag-mayorista">Paca 10 Libras</span>
+          <img id="img-p2" src="cafe-10lb.jpg" alt="Paca Mayorista 10 lb Café El Porvenir" onerror="mostrarFallback('p2')">
+          <div id="fallback-p2" class="img-fallback">
+            <span>No se encontró <strong>cafe-10lb.jpg</strong> en la carpeta.</span>
+            <button type="button" class="btn-foto-local" onclick="document.getElementById('file-p2').click()">Seleccionar foto 10 lb</button>
+            <input type="file" id="file-p2" accept="image/*" style="display:none" onchange="cargarFotoLocal(event, 'p2')">
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-header">
+            <h3 class="product-name">Paca x10 Bolsas (10 lb)</h3>
+            <div class="product-price">$195.000</div>
+          </div>
+          <p class="product-desc">Presentación institucional y mayorista (10 unidades de 500 g c/u). Perfecta para negocios, oficinas, cafeterías o consumo familiar.</p>
+
+          <span class="molienda-label">Elige tu presentación:</span>
+          <div class="molienda-options" data-product="p2">
+            <button type="button" class="molienda-btn selected" onclick="selectOption('p2', 'Molido', this)">Café Molido</button>
+            <button type="button" class="molienda-btn" onclick="selectOption('p2', 'En Grano', this)">En Grano</button>
+          </div>
+
+          <button type="button" class="btn-pedir" onclick="pedirWhatsApp('Paca x10 Bolsas (10 lb)', '$195.000', 'p2')">
+            Pedir Paca por WhatsApp
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <section class="sellos-box">
+      <div class="sello-item"><span class="sello-dot"></span>Café 100% Colombiano</div>
+      <div class="sello-item"><span class="sello-dot"></span>Origen del Tolima</div>
+      <div class="sello-item"><span class="sello-dot"></span>Producción Responsable</div>
+      <div class="sello-item"><span class="sello-dot"></span>Apoyo a Familias Rurales</div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>"Un buen café nos une"</strong></p>
+      <p style="margin-top: 4px;">El Porvenir • Todos los derechos reservados</p>
+    </footer>
+  </main>
+
+  <script>
+    const TELEFONO_WHATSAPP = "573213381667";
+    const URL_INSTAGRAM = "https://www.instagram.com/elporvenir626?gwpx=OXQwZzU4djRiZXc0";
+
+    document.getElementById("link-whatsapp-top").href =
+      `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent("¡Hola El Porvenir! Escaneé el QR de su café y quiero más información.")}`;
+
+    document.getElementById("link-instagram").href = URL_INSTAGRAM;
+
+    function mostrarFallback(id) {
+      const img = document.getElementById(`img-${id}`);
+      const fb = document.getElementById(`fallback-${id}`);
+      if (img) img.style.display = "none";
+      if (fb) fb.classList.add("visible");
+    }
+
+    function cargarFotoLocal(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById(`img-${id}`);
+      const fb = document.getElementById(`fallback-${id}`);
+      img.src = url;
+      img.style.display = "block";
+      fb.classList.remove("visible");
+    }
+
+    const selecciones = {
+      p1: "Molido",
+      p2: "Molido"
+    };
+
+    function selectOption(productId, tipo, btnElement) {
+      selecciones[productId] = tipo;
+      const container = btnElement.parentElement;
+      container.querySelectorAll(".molienda-btn").forEach(btn => btn.classList.remove("selected"));
+      btnElement.classList.add("selected");
+    }
+
+    function pedirWhatsApp(producto, precio, productId) {
+      const molienda = selecciones[productId];
+      const mensaje = `¡Hola El Porvenir! ☕ Quiero hacer un pedido:\n\n• *Producto:* ${producto}\n• *Presentación:* ${molienda}\n• *Valor:* ${precio}\n\n¿Me confirman disponibilidad y envío?`;
+      const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
